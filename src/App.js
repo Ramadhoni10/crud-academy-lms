@@ -1,25 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import LoginPage from "./components/LoginPage";
+import StudentDashboard from "./components/StudentDashboard";
+import AdminDashboard from "./components/AdminDashboard";
+import SuperAdminDashboard from "./components/SuperAdminDashboard";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => {
+  const [currentPage, setCurrentPage] = useState("login");
+  const [userRole, setUserRole] = useState("student");
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case "login":
+        return (
+          <LoginPage
+            setCurrentPage={setCurrentPage}
+            userRole={userRole}
+            setUserRole={setUserRole}
+          />
+        );
+      case "dashboard":
+        return <StudentDashboard setCurrentPage={setCurrentPage} />;
+      case "admin-dashboard":
+        return <AdminDashboard setCurrentPage={setCurrentPage} />;
+      case "superadmin-dashboard":
+        return <SuperAdminDashboard setCurrentPage={setCurrentPage} />;
+      default:
+        return (
+          <LoginPage
+            setCurrentPage={setCurrentPage}
+            userRole={userRole}
+            setUserRole={setUserRole}
+          />
+        );
+    }
+  };
+
+  return <div className="App">{renderPage()}</div>;
+};
 
 export default App;
